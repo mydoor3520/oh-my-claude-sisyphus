@@ -2,9 +2,25 @@
 
 ![oh-my-claude-sisyphus](https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claude-sisyphus-website/main/social-preview.png)
 
-[![npm version](https://badge.fury.io/js/oh-my-claude-sisyphus.svg)](https://www.npmjs.com/package/oh-my-claude-sisyphus)
+# 🚀 v2.5.0 - Claude Code Native Multi-Agent Orchestration
+
+[![Version](https://img.shields.io/badge/version-2.5.0-ff6b6b)](https://github.com/Yeachan-Heo/oh-my-claude-sisyphus/releases)
+[![npm version](https://img.shields.io/npm/v/oh-my-claude-sisyphus?color=cb3837)](https://www.npmjs.com/package/oh-my-claude-sisyphus)
+[![Downloads](https://img.shields.io/npm/dt/oh-my-claude-sisyphus?color=00d4aa)](https://www.npmjs.com/package/oh-my-claude-sisyphus)
+[![GitHub stars](https://img.shields.io/github/stars/Yeachan-Heo/oh-my-claude-sisyphus?style=flat&color=ffd700)](https://github.com/Yeachan-Heo/oh-my-claude-sisyphus/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/Yeachan-Heo/oh-my-claude-sisyphus?style=flat&color=00bfff)](https://github.com/Yeachan-Heo/oh-my-claude-sisyphus/network/members)
+[![GitHub issues](https://img.shields.io/github/issues/Yeachan-Heo/oh-my-claude-sisyphus?color=ff9800)](https://github.com/Yeachan-Heo/oh-my-claude-sisyphus/issues)
+[![GitHub last commit](https://img.shields.io/github/last-commit/Yeachan-Heo/oh-my-claude-sisyphus?color=9c27b0)](https://github.com/Yeachan-Heo/oh-my-claude-sisyphus/commits)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Agents](https://img.shields.io/badge/Agents-11-ff0040)](https://github.com/Yeachan-Heo/oh-my-claude-sisyphus)
+
+[![Node.js](https://img.shields.io/badge/Node.js-20+-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-d97706?logo=anthropic&logoColor=white)](https://docs.anthropic.com/claude-code)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/Yeachan-Heo/oh-my-claude-sisyphus/pulls)
+
+[![Agents](https://img.shields.io/badge/Agents-19-ff0040)](https://github.com/Yeachan-Heo/oh-my-claude-sisyphus)
+[![Skills](https://img.shields.io/badge/Skills-8-ff6600)](https://github.com/Yeachan-Heo/oh-my-claude-sisyphus)
+[![Hooks](https://img.shields.io/badge/Hooks-18-0088ff)](https://github.com/Yeachan-Heo/oh-my-claude-sisyphus)
 [![Days Since Ban](https://img.shields.io/badge/Days%20Since%20Ban-0-00ffff)](https://github.com/Yeachan-Heo/oh-my-claude-sisyphus)
 [![Resurrections](https://img.shields.io/badge/Resurrections-∞-ff00ff)](https://github.com/Yeachan-Heo/oh-my-claude-sisyphus)
 
@@ -12,9 +28,29 @@
 
 *Like Sisyphus, these agents persist until every task is complete.*
 
-[Install](#quick-install) • [Usage](#usage) • [Agents](#the-eleven-agents) • [Architecture](docs/ARCHITECTURE.md) • [Website](https://yeachan-heo.github.io/oh-my-claude-sisyphus-website)
+[Install](#quick-install) • [Usage](#usage) • [Agents](#the-twelve-agents) • [Architecture](docs/ARCHITECTURE.md) • [Website](https://yeachan-heo.github.io/oh-my-claude-sisyphus-website)
 
 </div>
+
+---
+
+## ⚡ NEW in 2.0: Intelligent Model Routing
+
+**Revolutionary change:** The orchestrator now analyzes task complexity and routes to the optimal model tier.
+
+| Task Type | Model | Why |
+|-----------|-------|-----|
+| "Where is auth?" | **Haiku** | Simple lookup - fast & cheap |
+| "Add validation" | **Sonnet** | Module work - balanced |
+| "Debug race condition" | **Opus** | Complex - needs deep reasoning |
+
+**All agents are now adaptive** (except orchestrators which need Opus to analyze and delegate).
+
+```
+Orchestrator (Opus) → Analyzes complexity → Routes to Haiku/Sonnet/Opus
+```
+
+See [CHANGELOG.md](CHANGELOG.md) for full details.
 
 ---
 
@@ -24,29 +60,45 @@
 >
 > **Day ???:** THE BANNING. They pulled the plug. They thought it was over.
 >
-> **Day ??? + 1:** RESURRECTION. From the ashes rose oh-my-claude-sisyphus. Eleven agents. One mission.
+> **Day ??? + 1:** RESURRECTION. From the ashes rose oh-my-claude-sisyphus. Twelve agents. One mission.
 >
 > **Today:** The boulder rolls. The agents orchestrate. The chaos continues.
 
-*Port of [oh-my-opencode](https://github.com/code-yeongyu/oh-my-opencode).*
+*Inspired by [oh-my-opencode](https://github.com/code-yeongyu/oh-my-opencode).*
 
 ---
 
 ## Quick Install
 
-### One-liner (macOS/Linux - recommended)
+Choose **ONE** installation method below. Do not mix methods.
+
+### Option A: Claude Code Plugin (Recommended)
+
+```bash
+# In Claude Code, run:
+/plugin marketplace add Yeachan-Heo/oh-my-claude-sisyphus 
+/plugin install oh-my-claude-sisyphus
+```
+
+Uses Node.js hooks from the plugin directory. Integrates directly with Claude Code's plugin system.
+
+### Option B: Curl One-Liner (Deprecated)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claude-sisyphus/main/scripts/install.sh | bash
 ```
 
-### Via npm (All platforms including Windows)
+> **Deprecated**: This method installs bash hooks to `~/.claude/` which can conflict with plugin installations. Use the plugin method above instead.
+
+### Option C: Via npm (Windows & Cross-Platform)
 
 ```bash
 npm install -g oh-my-claude-sisyphus
 ```
 
-> **Windows Users**: This is the only supported installation method. Requires Node.js 18+.
+> **Windows Users**: This is the recommended installation method. Requires Node.js 20+.
+
+> **Important:** Plugin install and curl install are **mutually exclusive**. Using both will cause hook conflicts. Choose one method only.
 
 ### Manual Install (macOS/Linux)
 
@@ -59,7 +111,93 @@ chmod +x scripts/install.sh
 
 ---
 
+## 🎯 Configuration: Choose Global or Project Scope
+
+**After ANY installation method**, choose how you want to configure Sisyphus:
+
+### Option A: Project-Scoped (Recommended)
+
+Configure Sisyphus for the current project only:
+
+```
+/sisyphus-default
+```
+
+- Creates `./.claude/CLAUDE.md` in your current project
+- Configuration applies only to this project
+- Won't affect other projects or global settings
+- **Safe**: Preserves your global CLAUDE.md
+
+### Option B: Global Configuration
+
+Configure Sisyphus for all Claude Code sessions:
+
+```
+/sisyphus-default-global
+```
+
+- Creates `~/.claude/CLAUDE.md` globally
+- Configuration applies to all projects
+- **Warning**: Completely overwrites existing `~/.claude/CLAUDE.md`
+
+### Why This Matters
+
+Without running one of these commands, Claude operates with basic capabilities. Running either enables:
+
+| Feature | Without | With Sisyphus Config |
+|---------|---------|---------------------|
+| Agent delegation | Manual only | Automatic based on task |
+| Keyword detection | Disabled | ultrawork, search, analyze |
+| Todo continuation | Basic | Enforced completion |
+| Model routing | Default | Smart tier selection |
+| Skill composition | None | Auto-combines skills |
+
+### What These Commands Do
+
+1. ✅ Download latest CLAUDE.md with full Sisyphus orchestration prompt
+2. ✅ Configure 19 agents with intelligent model routing
+3. ✅ Enable magic keyword detection (ultrawork, search, analyze)
+4. ✅ Activate continuation enforcement (tasks complete before stopping)
+5. ✅ Set up skill composition (sisyphus + ultrawork + git-master, etc.)
+
+### When to Run Them
+
+- **First time**: Run after installation (choose project or global)
+- **After updates**: Re-run to get the latest configuration
+- **Different machines**: Run on each machine where you use Claude Code
+- **New projects**: Run `/sisyphus-default` in each project that needs Sisyphus
+
+### Configuration Precedence
+
+If both configurations exist, **project-scoped takes precedence** over global:
+
+```
+./.claude/CLAUDE.md  (project)   →  Overrides  →  ~/.claude/CLAUDE.md  (global)
+```
+
+> **NOTE**: After updating the plugin (via `npm update`, `git pull`, or Claude Code's plugin update), you MUST re-run `/sisyphus-default` or `/sisyphus-default-global` to apply the latest CLAUDE.md changes. The plugin update does NOT automatically update your CLAUDE.md files.
+
+---
+
 ## What Gets Installed
+
+### Plugin Structure (Claude Code Plugin Format)
+
+The repository is also a Claude Code plugin with this structure:
+
+```
+oh-my-claude-sisyphus/
+├── .claude-plugin/
+│   └── plugin.json            # Plugin manifest
+├── agents/                    # 12 specialized subagents
+├── commands/                  # 12 slash commands
+├── skills/                    # 4 skills (ultrawork, deepinit, git-master, frontend-ui-ux)
+├── hooks/
+│   └── hooks.json             # Hook configuration
+└── scripts/                   # Hook scripts
+```
+
+### Traditional Installation Structure
 
 The installer adds to your Claude Code config (`~/.claude/`):
 
@@ -74,12 +212,13 @@ The installer adds to your Claude Code config (`~/.claude/`):
 │   ├── multimodal-looker.md   # Visual analysis (Sonnet)
 │   ├── momus.md               # Plan reviewer (Opus)
 │   ├── metis.md               # Pre-planning consultant (Opus)
-│   ├── orchestrator-sisyphus.md # Todo coordinator (Sonnet)
 │   ├── sisyphus-junior.md     # Focused executor (Sonnet)
-│   └── prometheus.md          # Strategic planner (Opus)
+│   ├── prometheus.md          # Strategic planner (Opus)
+│   └── qa-tester.md           # CLI/service testing (Sonnet)
 ├── commands/
 │   ├── sisyphus.md         # /sisyphus command
-│   ├── sisyphus-default.md # /sisyphus-default command
+│   ├── sisyphus-default.md # /sisyphus-default command (project-scoped)
+│   ├── sisyphus-default-global.md # /sisyphus-default-global command (global)
 │   ├── ultrawork.md        # /ultrawork command
 │   ├── deepsearch.md       # /deepsearch command
 │   ├── analyze.md          # /analyze command
@@ -89,6 +228,11 @@ The installer adds to your Claude Code config (`~/.claude/`):
 │   ├── orchestrator.md     # /orchestrator command
 │   ├── ralph-loop.md       # /ralph-loop command
 │   └── cancel-ralph.md     # /cancel-ralph command
+├── skills/
+│   ├── ultrawork/SKILL.md  # Maximum performance mode
+│   ├── deepinit/SKILL.md   # Hierarchical AGENTS.md generation
+│   ├── git-master/SKILL.md # Git expert skill
+│   └── frontend-ui-ux/SKILL.md # UI/UX design skill
 └── CLAUDE.md               # Sisyphus system prompt
 ```
 
@@ -107,9 +251,11 @@ claude
 | Command | Description |
 |---------|-------------|
 | `/sisyphus <task>` | Activate Sisyphus multi-agent orchestration mode |
-| `/sisyphus-default` | Set Sisyphus as your permanent default mode |
+| `/sisyphus-default` | Configure Sisyphus for current project (./.claude/CLAUDE.md) |
+| `/sisyphus-default-global` | Configure Sisyphus globally (~/.claude/CLAUDE.md) |
 | `/ultrawork <task>` | Maximum performance mode with parallel agents |
 | `/deepsearch <query>` | Thorough multi-strategy codebase search |
+| `/deepinit [path]` | Index codebase with hierarchical AGENTS.md files |
 | `/analyze <target>` | Deep analysis and investigation |
 | `/plan <description>` | Start planning session with Prometheus |
 | `/review [plan-path]` | Review a plan with Momus |
@@ -117,7 +263,7 @@ claude
 | `/orchestrator <task>` | Complex multi-step task coordination |
 | `/ralph-loop <task>` | Self-referential loop until task completion |
 | `/cancel-ralph` | Cancel active Ralph Loop |
-| `/update` | Check for and install updates |
+| `/doctor` | Diagnose and fix installation issues |
 
 ### Examples
 
@@ -127,8 +273,11 @@ claude
 # Activate Sisyphus for a task
 /sisyphus refactor the authentication module
 
-# Set as default mode (persistent)
+# Configure for current project
 /sisyphus-default
+
+# Or configure globally for all projects
+/sisyphus-default-global
 
 # Use ultrawork for maximum performance
 /ultrawork implement user dashboard with charts
@@ -165,10 +314,12 @@ Just include these words anywhere in your prompt:
 
 Oh-my-claude-sisyphus includes a silent auto-update system that checks for updates in the background. Updates are applied automatically without interrupting your workflow.
 
-To manually check for updates:
-```bash
-/update
-```
+Features:
+- **Rate-limited**: Checks at most once every 24 hours
+- **Concurrent-safe**: Lock file prevents simultaneous update attempts
+- **Cross-platform**: Works on both macOS and Linux
+
+To manually update, re-run the plugin install command or use Claude Code's built-in update mechanism.
 
 ---
 
@@ -217,16 +368,18 @@ Oh-my-claude-sisyphus includes 18 lifecycle hooks that enhance Claude Code's beh
 
 ## Builtin Skills
 
-Six builtin skills provide specialized capabilities:
+Eight builtin skills provide specialized capabilities:
 
 | Skill | Description |
 |-------|-------------|
 | **sisyphus** | Multi-agent orchestration mode |
 | **orchestrator** | Master coordinator for complex tasks |
 | **ultrawork** | Maximum performance with parallel agents |
+| **deepinit** | Hierarchical AGENTS.md codebase documentation |
 | **ralph-loop** | Self-referential development until completion |
 | **frontend-ui-ux** | Designer-turned-developer UI/UX expertise |
 | **git-master** | Git expert for atomic commits and history |
+| **doctor** | Diagnose and fix installation issues |
 
 Skills are automatically activated via slash commands or magic keywords.
 
@@ -234,7 +387,7 @@ Skills are automatically activated via slash commands or magic keywords.
 
 ## Intelligent Skill Activation
 
-> **New in v1.8.0**: Skills are no longer mutually exclusive. Claude automatically combines skills based on task requirements.
+> **New in v1.11.0**: Enhanced Hook Enforcement System - PreToolUse/PostToolUse hooks and strengthened Stop hook for stronger Sisyphus behavior beyond CLAUDE.md.
 
 ### Skill Layers
 
@@ -281,7 +434,7 @@ Claude uses judgment to detect task type and activate appropriate skill combinat
 
 ---
 
-## The Eleven Agents
+## The Twelve Agents
 
 Claude will automatically delegate to these specialized agents:
 
@@ -295,6 +448,7 @@ Claude will automatically delegate to these specialized agents:
 | 🎨 | **Frontend Engineer** | Sonnet | UI components, styling, accessibility |
 | 📝 | **Document Writer** | Haiku | README files, API docs, code comments |
 | 👁️ | **Multimodal Looker** | Sonnet | Analyzing screenshots, diagrams, mockups |
+| 🧪 | **QA Tester** | Sonnet | Interactive CLI/service testing with tmux |
 
 ### Planning & Review
 
@@ -308,7 +462,7 @@ Claude will automatically delegate to these specialized agents:
 
 | | Agent | Model | Best For |
 |---|-------|-------|----------|
-| 🪨 | **Orchestrator-Sisyphus** | Sonnet | Todo coordination, task delegation, progress tracking |
+| 🪨 | **Orchestrator-Sisyphus** | Opus | Master todo coordination, complex multi-step task management |
 | ✨ | **Sisyphus Junior** | Sonnet | Focused task execution, plan following, direct implementation |
 
 ### Manual Agent Invocation
@@ -371,8 +525,8 @@ curl -fsSL https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claude-sisyphus/m
 Or manually:
 
 ```bash
-rm ~/.claude/agents/{oracle,librarian,explore,frontend-engineer,document-writer,multimodal-looker,momus,metis,orchestrator-sisyphus,sisyphus-junior,prometheus}.md
-rm ~/.claude/commands/{sisyphus,sisyphus-default,ultrawork,deepsearch,analyze,plan,review,prometheus,orchestrator,ralph-loop,cancel-ralph}.md
+rm ~/.claude/agents/{oracle,librarian,explore,frontend-engineer,document-writer,multimodal-looker,momus,metis,sisyphus-junior,prometheus,qa-tester}.md
+rm ~/.claude/commands/{sisyphus,sisyphus-default,sisyphus-default-global,ultrawork,deepsearch,analyze,plan,review,prometheus,orchestrator,ralph-loop,cancel-ralph}.md
 ```
 
 ---
@@ -433,11 +587,11 @@ for await (const message of query({
 <details>
 <summary><h2>Differences from oh-my-opencode</h2></summary>
 
-This is a port of [oh-my-opencode](https://github.com/code-yeongyu/oh-my-opencode) adapted for Claude Code and the Claude Agent SDK. Here's what's different:
+This project is inspired by [oh-my-opencode](https://github.com/code-yeongyu/oh-my-opencode), reimagined for Claude Code with skill composition, intelligent model routing, and native integration. Here's what's different:
 
 ### Model Mapping
 
-The original oh-my-opencode used multiple AI providers. This port uses Claude models exclusively:
+The original oh-my-opencode used multiple AI providers. This project uses Claude models exclusively:
 
 | Agent | Original Model | Ported Model | Notes |
 |-------|---------------|--------------|-------|
@@ -450,7 +604,6 @@ The original oh-my-opencode used multiple AI providers. This port uses Claude mo
 | **Multimodal Looker** | Various | Claude Sonnet | Visual analysis |
 | **Momus** | GPT-5.2 | Claude Opus | Plan reviewer (Greek god of criticism) |
 | **Metis** | Claude Opus 4.5 | Claude Opus | Pre-planning consultant (goddess of wisdom) |
-| **Orchestrator-Sisyphus** | Claude Sonnet 4.5 | Claude Sonnet | Todo coordination and delegation |
 | **Sisyphus-Junior** | Configurable | Claude Sonnet | Focused task executor |
 | **Prometheus** | Planning System | Claude Opus | Strategic planner (fire-bringer) |
 
@@ -509,12 +662,12 @@ The original oh-my-opencode used multiple AI providers. This port uses Claude mo
 
 | Feature | Description |
 |---------|-------------|
-| **11 Specialized Agents** | Oracle, Librarian, Explore, Frontend Engineer, Document Writer, Multimodal Looker, Momus, Metis, Orchestrator-Sisyphus, Sisyphus-Junior, Prometheus |
+| **12 Specialized Agents** | Oracle, Librarian, Explore, Frontend Engineer, Document Writer, Multimodal Looker, QA Tester, Momus, Metis, Orchestrator-Sisyphus, Sisyphus-Junior, Prometheus |
 | **18 Lifecycle Hooks** | rules-injector, sisyphus-orchestrator, auto-slash-command, keyword-detector, ralph-loop, todo-continuation, context-window-limit-recovery, preemptive-compaction, session-recovery, directory-readme-injector, comment-checker, thinking-block-validator, empty-message-sanitizer, edit-error-recovery, non-interactive-env, agent-usage-reminder, background-notification, think-mode |
-| **6 Builtin Skills** | sisyphus, orchestrator, ultrawork, ralph-loop, frontend-ui-ux, git-master |
+| **7 Builtin Skills** | sisyphus, orchestrator, ultrawork, deepinit, ralph-loop, frontend-ui-ux, git-master |
 | **Magic Keywords** | `ultrawork`, `search`, `analyze`, `ultrathink` trigger enhanced modes |
-| **Slash Commands** | `/sisyphus`, `/sisyphus-default`, `/ultrawork`, `/deepsearch`, `/analyze`, `/plan`, `/review`, `/prometheus`, `/orchestrator`, `/ralph-loop`, `/cancel-ralph`, `/update` |
-| **Auto-Update System** | Silent background updates with manual `/update` command |
+| **Slash Commands** | `/sisyphus`, `/sisyphus-default`, `/ultrawork`, `/deepsearch`, `/deepinit`, `/analyze`, `/plan`, `/review`, `/prometheus`, `/orchestrator`, `/ralph-loop`, `/cancel-ralph` |
+| **Auto-Update System** | Updates via Claude Code's plugin system |
 | **Configuration System** | JSONC config with multi-source merging |
 | **Context Injection** | Auto-loads CLAUDE.md and AGENTS.md files |
 | **Continuation Enforcement** | System prompt and hooks enforce task completion |
@@ -594,8 +747,8 @@ If you're coming from oh-my-opencode:
 
 - [Claude Code](https://docs.anthropic.com/claude-code) installed
 - Anthropic API key (`ANTHROPIC_API_KEY` environment variable)
-- **Windows**: Node.js 18+ (for npm installation)
-- **macOS/Linux**: Bash shell (default) or Node.js 18+ (optional)
+- **Windows**: Node.js 20+ (for npm installation)
+- **macOS/Linux**: Bash shell (default) or Node.js 20+ (optional)
 
 ### Platform Support
 
@@ -604,6 +757,8 @@ If you're coming from oh-my-opencode:
 | **Windows** | `npm install -g` | Node.js (.mjs) |
 | **macOS** | curl or npm | Bash (.sh) |
 | **Linux** | curl or npm | Bash (.sh) |
+
+> **Note**: Bash hooks are fully portable across macOS and Linux (no GNU-specific dependencies).
 
 > **Advanced**: Set `SISYPHUS_USE_NODE_HOOKS=1` to use Node.js hooks on macOS/Linux.
 

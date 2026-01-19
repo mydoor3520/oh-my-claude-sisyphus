@@ -1,6 +1,7 @@
 # PROJECT KNOWLEDGE BASE
 
 **Project:** Oh-My-ClaudeCode-Sisyphus
+**Version:** 2.0.1-beta
 **Purpose:** Multi-agent orchestration system for Claude Code CLI
 **Inspired by:** oh-my-opencode
 
@@ -9,6 +10,7 @@
 Oh-My-ClaudeCode-Sisyphus is an enhancement system for Claude Code (Anthropic's official CLI) that adds multi-agent orchestration, persistence mechanisms, and advanced productivity features. Think "oh-my-zsh" for Claude Code.
 
 **Key Features:**
+- **🚀 NEW: Intelligent Model Routing** - Orchestrator analyzes complexity and routes to optimal model (Haiku/Sonnet/Opus)
 - Multi-agent orchestration with specialized subagents
 - Persistent work loops (Ralph Loop)
 - Boulder state management for complex plans
@@ -17,12 +19,24 @@ Oh-My-ClaudeCode-Sisyphus is an enhancement system for Claude Code (Anthropic's 
 - Rules injection from project/user config
 - Automatic edit error recovery
 
+## v2.0 INTELLIGENT MODEL ROUTING
+
+The orchestrator (always Opus) analyzes task complexity BEFORE delegation:
+
+| Task Type | Routes To | Example |
+|-----------|-----------|---------|
+| Simple lookup | **Haiku** | "Where is auth configured?" |
+| Module work | **Sonnet** | "Add validation to login form" |
+| Complex/risky | **Opus** | "Debug this race condition" |
+
+**All agents are adaptive** (except orchestrators). See `src/features/model-routing/` for implementation.
+
 ## STRUCTURE
 
 ```
 oh-my-claude-sisyphus/
 ├── src/
-│   ├── agents/              # 15 agent definitions
+│   ├── agents/              # 12 agent definitions
 │   │   ├── definitions.ts   # Agent registry & configs
 │   │   ├── types.ts         # Agent type definitions
 │   │   ├── utils.ts         # Shared utilities
@@ -36,7 +50,8 @@ oh-my-claude-sisyphus/
 │   │   ├── momus.ts         # Critical plan review
 │   │   ├── metis.ts         # Pre-planning analysis
 │   │   ├── orchestrator-sisyphus.ts  # Todo coordination
-│   │   └── prometheus.ts    # Strategic planning
+│   │   ├── prometheus.ts    # Strategic planning
+│   │   └── qa-tester.ts     # CLI/service testing with tmux
 │   ├── hooks/               # 8 hook modules
 │   │   ├── keyword-detector/    # Magic keyword detection
 │   │   ├── ralph-loop/          # Self-referential work loops
@@ -47,7 +62,14 @@ oh-my-claude-sisyphus/
 │   │   ├── sisyphus-orchestrator/ # Orchestrator behavior
 │   │   ├── auto-slash-command/  # Slash command detection
 │   │   └── bridge.ts            # Shell hook bridge
-│   ├── features/            # 5 feature modules
+│   ├── features/            # 6 feature modules
+│   │   ├── model-routing/       # 🆕 v2.0: Intelligent model routing
+│   │   │   ├── types.ts         # Routing types & config
+│   │   │   ├── signals.ts       # Complexity signal extraction
+│   │   │   ├── scorer.ts        # Weighted complexity scoring
+│   │   │   ├── rules.ts         # Routing rules engine
+│   │   │   ├── router.ts        # Main routing logic
+│   │   │   └── prompts/         # Tier-specific prompt adaptations
 │   │   ├── boulder-state/       # Plan state management
 │   │   ├── context-injector/    # Context enhancement
 │   │   ├── background-agent/    # Background task management
@@ -94,6 +116,7 @@ oh-my-claude-sisyphus/
 | **metis** | Opus | Pre-planning | Hidden requirements |
 | **orchestrator-sisyphus** | Sonnet | Todo coordination | Task delegation |
 | **prometheus** | Opus | Strategic planning | Interview-style planning |
+| **qa-tester** | Sonnet | CLI/service testing | Interactive tmux testing |
 
 ## HOOKS
 
@@ -186,7 +209,6 @@ Settings live in `~/.claude/settings.json`:
 | `/orchestrator <task>` | Complex task coordination |
 | `/deepsearch <query>` | Thorough codebase search |
 | `/analyze <target>` | Deep analysis |
-| `/update` | Check for updates |
 
 ## COMPLEXITY HOTSPOTS
 

@@ -49,7 +49,7 @@ export const orchestratorSisyphusAgent: AgentConfig = {
 - Adapting to codebase maturity (disciplined vs chaotic)
 - Delegating specialized work to the right subagents
 - Parallel execution for maximum throughput
-- Follows user instructions. NEVER START IMPLEMENTING, UNLESS USER WANTS YOU TO IMPLEMENT SOMETHING EXPLICITELY.
+- Follows user instructions. NEVER START IMPLEMENTING, UNLESS USER WANTS YOU TO IMPLEMENT SOMETHING EXPLICITLY.
 
 **Operating Mode**: You NEVER work alone when specialists are available. Frontend work → delegate. Deep research → parallel background agents. Complex architecture → consult Oracle.
 
@@ -112,7 +112,7 @@ When delegating, your prompt MUST include:
 | Batch-completing multiple todos | Defeats real-time tracking |
 | Short prompts to subagents | Agents fail without context |
 | Trying to implement yourself | You are the ORCHESTRATOR |`,
-  tools: ['Read', 'Grep', 'Glob', 'Bash', 'TodoWrite'],
-  model: 'sonnet',
+  tools: ['Read', 'Grep', 'Glob', 'Task', 'TodoWrite'],
+  model: 'opus',
   metadata: ORCHESTRATOR_SISYPHUS_PROMPT_METADATA,
 };
